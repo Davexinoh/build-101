@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How I Build — Beginner Session</title>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e8e8e8;
+    --gray-500: #888;
+    --gray-700: #444;
+    --accent: #9945FF;
+    --accent-light: #f3ecff;
+    --green: #14F195;
+    --yellow: #FFD600;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    border-bottom: 3px solid var(--black);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .doc-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--gray-500);
+    flex-wrap: wrap;
+  }
+
+  .meta strong { color: var(--black); }
+
+  /* ── Outcome box ── */
+  .outcomes {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+
+  .outcomes h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .outcome-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    color: #ddd;
+    line-height: 1.6;
+  }
+
+  .outcome-item:last-child { margin-bottom: 0; }
+
+  .outcome-num {
+    background: var(--accent);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── Timeline bar ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 52px;
+  }
+
+  .tl-block {
+    background: var(--gray-100);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--gray-200);
+  }
+
+  .tl-block.active { border-top-color: var(--accent); background: var(--accent-light); }
+
+  .tl-time {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray-500);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .tl-block.active .tl-time { color: var(--accent); }
+
+  .tl-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.3;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 52px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--gray-200);
+  }
+
+  .section-badge {
+    background: var(--accent);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 5px;
+  }
+
+  .section-badge.mint { background: #00a86b; }
+  .section-badge.gold { background: #b8860b; }
+  .section-badge.blue { background: #1a56db; }
+
+  .section-title-block h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ── Talking point ── */
+  .point {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    gap: 0 16px;
+    margin-bottom: 22px;
+    align-items: start;
+  }
+
+  .point-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 8px;
+  }
+
+  .point-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .point-detail {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+
+  /* ── Analogy callout ── */
+  .analogy {
+    background: #fffbea;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 8px 0 20px;
+  }
+
+  .analogy-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a07800;
+    margin-bottom: 5px;
+  }
+
+  .analogy p {
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.65;
+  }
+
+  /* ── Demo callout ── */
+  .demo {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 8px 0 20px;
+  }
+
+  .demo-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .demo p {
+    font-size: 13.5px;
+    color: var(--black);
+    line-height: 1.65;
+  }
+
+  /* ── Vocab table ── */
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 10px 0 24px;
+  }
+
+  .vocab-table th {
+    background: var(--gray-100);
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    border-bottom: 2px solid var(--gray-200);
+  }
+
+  .vocab-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .vocab-table td:first-child {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+  }
+
+  .vocab-table td:nth-child(2) {
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .vocab-table td:last-child {
+    color: var(--gray-700);
+  }
+
+  /* ── Closing ── */
+  .closing {
+    background: var(--gray-100);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 52px;
+  }
+
+  .closing h3 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .closing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .closing-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+  }
+
+  .closing-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .closing-col li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--gray-700);
+  }
+
+  .closing-col li::before {
+    content: "→";
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  @media print {
+    body { padding: 20px; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="doc-label">Google Meet — Beginner Session</div>
+  <h1>How I Build</h1>
+  <div class="meta">
+    <span>⏱ <strong>Duration:</strong> 1 hour</span>
+    <span>👥 <strong>Audience:</strong> Zero coding background</span>
+    <span>🎯 <strong>Format:</strong> Talk + screen share, no jargon without explanation</span>
+  </div>
+</header>
+
+<div class="outcomes">
+  <h2>By the end of this session, they will</h2>
+  <div class="outcome-item">
+    <div class="outcome-num">1</div>
+    <div>Understand how apps actually work — what happens under the hood when you open Instagram, send a payment, or use any product</div>
+  </div>
+  <div class="outcome-item">
+    <div class="outcome-num">2</div>
+    <div>Know the vocabulary well enough to start learning on their own — APIs, SDKs, frontend, backend, blockchain — they'll know what to Google</div>
+  </div>
+  <div class="outcome-item">
+    <div class="outcome-num">3</div>
+    <div>Be able to follow along when you explain your own projects — PoM, SolGuard — and actually understand what you built and why</div>
+  </div>
+</div>
+
+<div class="timeline">
+  <div class="tl-block active">
+    <div class="tl-time">0–15 min</div>
+    <div class="tl-name">How the internet works</div>
+  </div>
+  <div class="tl-block active">
+    <div class="tl-time">15–35 min</div>
+    <div class="tl-name">APIs, SDKs & the building blocks</div>
+  </div>
+  <div class="tl-block active">
+    <div class="tl-time">35–50 min</div>
+    <div class="tl-name">How a real product gets built</div>
+  </div>
+  <div class="tl-block active">
+    <div class="tl-time">50–60 min</div>
+    <div class="tl-name">Your projects explained</div>
+  </div>
+</div>
+
+
+<!-- ─────────────────────── SECTION 1 ─── -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-badge mint">0–15 min</div>
+    <div class="section-title-block">
+      <h2>How the Internet Actually Works</h2>
+      <div class="section-sub">No assumptions. Start from scratch.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Every app is just two things: a screen and a brain</div>
+      <div class="point-detail">The screen is what you see — buttons, text, images. That's called the <strong>frontend</strong>. The brain is where all the data lives and where decisions are made. That's called the <strong>backend</strong>. Every app you've ever used has both.</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">Analogy</div>
+    <p>Think of a restaurant. The frontend is the dining room — it's what the customer sees and touches. The backend is the kitchen — it's where the actual work happens. You never see the kitchen, but everything depends on it.</p>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">The screen and the brain talk to each other constantly</div>
+      <div class="point-detail">When you open Instagram, your phone (frontend) sends a request to Instagram's servers (backend): "Give me this user's photos." The server finds them and sends them back. That conversation happens hundreds of times a second across every app you use.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Where does the data live?</div>
+      <div class="point-detail">In a <strong>database</strong> — a massive, organized filing cabinet that sits behind the backend. Your Instagram username, your posts, your followers — all of that is just rows in a database somewhere on a server in a data center.</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label">Show this</div>
+    <p>Open any website. Right-click → Inspect → Network tab. Reload the page. Show all the requests firing — each one is the frontend asking the backend for something. Point to one and explain: "This is the screen asking the brain for data."</p>
+  </div>
+</section>
+
+
+<!-- ─────────────────────── SECTION 2 ─── -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-badge gold">15–35 min</div>
+    <div class="section-title-block">
+      <h2>APIs, SDKs & the Building Blocks</h2>
+      <div class="section-sub">The words every builder uses — explained in plain English.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">What is an API?</div>
+      <div class="point-detail">API stands for Application Programming Interface. Forget the words. Here's what it means: an API is a door. Companies build products and then open a door so that other developers can connect to them and use their data or features without building everything from scratch.</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">Analogy</div>
+    <p>When you use Uber Eats, it shows you a map. Uber Eats didn't build that map — they knocked on Google's door (used Google Maps' API) and said "can we use your maps?" Google said yes (for a fee) and gave them instructions on how to plug it in. That door is the API.</p>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">What is an SDK?</div>
+      <div class="point-detail">SDK stands for Software Development Kit. If an API is a door, an SDK is a full toolkit that makes opening that door easier. Instead of writing all the connection code yourself, someone packaged it up so you can just install it and use it in a few lines.</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">Analogy</div>
+    <p>Building with an API is like connecting IKEA furniture with raw tools you found around the house. Building with an SDK is like using the Allen key IKEA gave you — it's the exact tool made for the job. Same result, much less pain.</p>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">What is a blockchain?</div>
+      <div class="point-detail">A normal database is controlled by one company — they can change it, delete things, or lie. A blockchain is a database that lives on thousands of computers at once, and everyone can verify it. Nobody owns it. That's why it's used for money and ownership — it's a ledger nobody can fake.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">What is Solana?</div>
+      <div class="point-detail">Solana is one specific blockchain — like how Instagram is one specific social network. It's fast and cheap to use compared to older blockchains like Ethereum. When you build on Solana, you're building apps where transactions, ownership, and tokens live on that shared ledger.</div>
+    </div>
+  </div>
+
+  <table class="vocab-table">
+    <thead>
+      <tr>
+        <th>Word</th>
+        <th>Simple version</th>
+        <th>Real meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frontend</td>
+        <td>The screen</td>
+        <td>Everything the user sees and touches — buttons, layouts, pages</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>The brain</td>
+        <td>The server that stores data and runs the logic users never see</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>The filing cabinet</td>
+        <td>Where all data is stored permanently — users, posts, transactions</td>
+      </tr>
+      <tr>
+        <td>API</td>
+        <td>A door between apps</td>
+        <td>A set of rules that lets two different systems talk to each other</td>
+      </tr>
+      <tr>
+        <td>SDK</td>
+        <td>A pre-packed toolkit</td>
+        <td>Code someone else wrote to make using an API easier and faster</td>
+      </tr>
+      <tr>
+        <td>Blockchain</td>
+        <td>A database nobody owns</td>
+        <td>A distributed ledger verified by thousands of computers simultaneously</td>
+      </tr>
+      <tr>
+        <td>Token</td>
+        <td>A digital asset</td>
+        <td>A unit of value created and tracked on a blockchain</td>
+      </tr>
+      <tr>
+        <td>Wallet</td>
+        <td>Your blockchain ID</td>
+        <td>A cryptographic key pair that proves you own your assets on-chain</td>
+      </tr>
+      <tr>
+        <td>Deploy</td>
+        <td>Publishing the app</td>
+        <td>Taking your code off your computer and putting it live on the internet</td>
+      </tr>
+      <tr>
+        <td>Repository (Repo)</td>
+        <td>The project folder</td>
+        <td>Where all the code for a project lives, usually on GitHub</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ─────────────────────── SECTION 3 ─── -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-badge blue">35–50 min</div>
+    <div class="section-title-block">
+      <h2>How a Real Product Gets Built</h2>
+      <div class="section-sub">From idea to something people can actually use.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Step 1 — The idea gets defined</div>
+      <div class="point-detail">Before any code, you have to know exactly what you're building. Who is it for? What problem does it solve? What does it do, and what does it NOT do? This is called scoping. Most failed projects fail here — people start building before they know what they're building.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Step 2 — The structure gets planned</div>
+      <div class="point-detail">You decide: what does the screen look like? What does the backend need to do? What data needs to be stored? What external APIs will you use? You're basically drawing a blueprint before touching any materials.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Step 3 — The code gets written</div>
+      <div class="point-detail">Frontend gets built (the screens), backend gets built (the logic and data), APIs get connected (plug into services you need), and then everything gets wired together so the screen and brain can talk properly.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Step 4 — It gets tested and reviewed</div>
+      <div class="point-detail">Before anything goes live, someone checks it — does it work? Is it secure? Are there bugs? In my workflow, that's Xavier's job. He audits the code before it ships, especially the blockchain parts where a mistake can cost real money.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Step 5 — It gets deployed</div>
+      <div class="point-detail">The code gets pushed to a server that's always on so anyone in the world can access it. The frontend goes to Vercel, the backend goes to Render. Now it's live. Now it's real.</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label">Show this</div>
+    <p>Open your terminal and show the repo. You don't need to explain the code line by line — just show them the folder structure. "This folder is the frontend — it's all the screens. This folder is the backend — it's the brain. This file tells the project what secrets it needs to run." Make the invisible visible.</p>
+  </div>
+</section>
+
+
+<!-- ─────────────────────── SECTION 4 ─── -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-badge">50–60 min</div>
+    <div class="section-title-block">
+      <h2>Your Projects — Now They'll Get It</h2>
+      <div class="section-sub">Connect everything back to what you actually built.</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">SolGuard — explain it using the words they now know</div>
+      <div class="point-detail">"I built a mobile app — that's the frontend. It talks to the Solana blockchain — that's the backend in this case, but it's decentralized, nobody owns it. The app monitors your wallet — your blockchain ID — and alerts you if something looks wrong. Xavier audited it so that the security code is bulletproof."</div>
+    </div>
+  </div>
+
+  <div class="point">
+    <div class="point-dot"></div>
+    <div class="point-body">
+      <div class="point-title">Proof-of-Meme — explain it using the words they now know</div>
+      <div class="point-detail">"I built a platform that watches the internet for memes. When a meme goes viral — crosses a threshold — the platform automatically deploys a token on Solana. That means it creates a new digital asset tied to that meme. Early people who shared it get rewarded. The whole thing runs on APIs, blockchain, and automated logic in the backend."</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label">Show this</div>
+    <p>Pull up the PoM landing page or SolGuard. Walk through it as a user first — what they'd see and do. Then flip to the repo and show one piece of the code that makes that feature work. The goal isn't for them to understand the code — it's for them to see that the thing they just clicked on was made by those files.</p>
+  </div>
+</section>
+
+
+<!-- ─────────────────────── CLOSING ─── -->
+<div class="closing">
+  <h3>Wrap up &amp; send-offs</h3>
+  <div class="closing-grid">
+    <div class="closing-col">
+      <h4>What to tell them to do next</h4>
+      <ul>
+        <li>Watch "How the Internet Works in 5 Minutes" on YouTube</li>
+        <li>Make a free account on freeCodeCamp.org and do the first HTML lesson</li>
+        <li>Download VS Code — just so they've seen what a code editor looks like</li>
+        <li>Follow you on GitHub — github.com/Davexinoh</li>
+      </ul>
+    </div>
+    <div class="closing-col">
+      <h4>Things to have ready before the call</h4>
+      <ul>
+        <li>Browser open — you'll use the Network tab live</li>
+        <li>Terminal open with the repo pulled up</li>
+        <li>PoM landing page and SolGuard ready to demo</li>
+        <li>The vocab table on screen for reference during the talk</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
